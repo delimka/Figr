@@ -42,7 +42,7 @@ export function WeldingScene({ anchor, className }: { anchor: RefObject<HTMLElem
         const left = target.left - originX;
         const top = target.top - originY;
         const arcX = left + target.width * (compact ? 0.78 : 0.4);
-        const arcY = top + target.height * (compact ? 0.5 : 0.6);
+        const arcY = top + target.height * (compact ? 0.62 : 0.6);
         scene.resize({
           width,
           height,
@@ -119,7 +119,7 @@ export function WeldingScene({ anchor, className }: { anchor: RefObject<HTMLElem
       aria-hidden="true"
       className={cn(
         // Static glow at the arc until the first frame is drawn (and for visitors without JavaScript).
-        'hero-scene intro-camera bg-steel-950 bg-[radial-gradient(ellipse_at_64%_35%,rgba(255,140,60,0.28),transparent_40%)] lg:bg-[radial-gradient(ellipse_at_76%_60%,rgba(255,140,60,0.28),transparent_38%)]',
+        'hero-scene intro-camera bg-steel-950 bg-[radial-gradient(ellipse_at_64%_42%,rgba(255,140,60,0.28),transparent_40%)] lg:bg-[radial-gradient(ellipse_at_76%_60%,rgba(255,140,60,0.28),transparent_38%)]',
         className,
       )}
     />

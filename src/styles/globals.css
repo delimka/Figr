@@ -330,8 +330,8 @@ html.intro-seen :is(.intro-rise, .intro-forge, .intro-fade, .intro-camera) {
   background: linear-gradient(
     to bottom,
     rgb(14 17 20 / 0) 0,
-    rgb(14 17 20 / 0.55) 3rem,
-    rgb(14 17 20 / 0.8) 6rem,
+    rgb(14 17 20 / 0.55) 2.5rem,
+    rgb(14 17 20 / 0.8) 5rem,
     rgb(14 17 20 / 0.92) 100%
   );
 }

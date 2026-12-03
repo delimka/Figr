@@ -76,7 +76,7 @@ function Hero() {
             <div className="relative">
               {/* Phones and tablets: the copy sits over the scene on a backdrop that fades out upwards. */}
               <div
-                className="hero-scrim intro-fade pointer-events-none absolute -inset-x-5 -top-24 -bottom-10 -z-10 [--intro-delay:0.4s] sm:-inset-x-8 sm:-bottom-14 lg:hidden"
+                className="hero-scrim intro-fade pointer-events-none absolute -inset-x-5 -top-20 -bottom-10 -z-10 [--intro-delay:0.4s] sm:-inset-x-8 sm:-bottom-14 lg:hidden"
                 aria-hidden="true"
               />
               <p className="eyebrow eyebrow-light intro-rise [--intro-delay:0.5s]">{hero.eyebrow}</p>
