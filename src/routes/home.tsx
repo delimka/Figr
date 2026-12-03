@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Compass, ShieldCheck, Ruler, Wrench } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -12,52 +12,102 @@ import { useSite } from '@/lib/use-site';
 import { cn } from '@/lib/utils';
 import { hyphenate } from '@/lib/hyphenate';
 
+const introEvents = ['pointerdown', 'wheel', 'touchstart', 'keydown'] as const;
+
+/**
+ * The hero copy flies in once the welding scene has played on its own (intro-* classes in globals.css).
+ * Any tap, scroll or key press brings it in at once, and returning to the home page later in the same
+ * visit shows it straight away.
+ */
+function useHeroIntro(ref: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const root = document.documentElement;
+    const section = ref.current;
+    if (!section || root.classList.contains('intro-seen')) return;
+
+    const stopListening = () => introEvents.forEach((type) => window.removeEventListener(type, skip));
+    function skip() {
+      stopListening();
+      const intro = section!
+        .getAnimations({ subtree: true })
+        .filter(
+          (item): item is CSSAnimation => item instanceof CSSAnimation && item.animationName.startsWith('intro-'),
+        );
+      // Move every intro animation forward by the time left before the first one starts, keeping the stagger.
+      const wait = Math.min(
+        ...intro.map((item) => Number(item.effect?.getTiming().delay ?? 0) - Number(item.currentTime ?? 0)),
+      );
+      if (wait > 0 && Number.isFinite(wait)) {
+        for (const item of intro) item.currentTime = Number(item.currentTime ?? 0) + wait;
+      }
+    }
+
+    introEvents.forEach((type) => window.addEventListener(type, skip, { passive: true }));
+    // Not cleared on unmount: leaving the page mid-intro still counts as having seen it.
+    window.setTimeout(() => {
+      stopListening();
+      root.classList.add('intro-seen');
+    }, 3000);
+    return stopListening;
+  }, [ref]);
+}
+
 function Hero() {
   const { m, href } = useSite();
   const hero = m.home.hero;
+  const sectionRef = useRef<HTMLElement>(null);
   const arcAnchor = useRef<HTMLDivElement>(null);
+  useHeroIntro(sectionRef);
   return (
-    <section className="relative isolate overflow-hidden bg-steel-950 text-white">
+    <section ref={sectionRef} className="relative isolate overflow-hidden bg-steel-950 text-white">
       <div className="relative isolate">
         <WeldingScene anchor={arcAnchor} />
-        {/* Keeps the copy readable when sparks fly behind it. */}
+        {/* Desktops: keeps the copy on the left readable when sparks fly behind it. */}
         <div
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-steel-950/90 via-steel-950/40 to-transparent max-lg:hidden"
+          className="intro-fade absolute inset-0 -z-10 bg-gradient-to-r from-steel-950/90 via-steel-950/40 to-transparent [--intro-delay:0.4s] max-lg:hidden"
           aria-hidden="true"
         />
 
-        <div className="container-site grid lg:min-h-[min(46rem,calc(100svh-7rem))] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10">
-          <div className="flex flex-col justify-center pt-8 pb-14 sm:pt-10 lg:py-24">
-            <p className="eyebrow eyebrow-light">{hero.eyebrow}</p>
-            <h1 className="mt-6 max-w-[15ch] text-[2.375rem] leading-[1.02] font-semibold sm:text-6xl lg:text-7xl">
-              {hyphenate(hero.title)}
-            </h1>
-            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/75 sm:text-xl sm:leading-relaxed">
-              {hero.lead}
-            </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg">
-                <Link to={href(paths.contact)}>
-                  {hero.primary}
-                  <ArrowRight aria-hidden="true" />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="outlineLight">
-                <Link to={href(paths.products)}>{hero.secondary}</Link>
-              </Button>
+        <div className="container-site grid [--scene-h:clamp(5rem,calc(40svh-6rem),20rem)] lg:min-h-[min(46rem,calc(100svh-7rem))] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10">
+          <div className="flex flex-col pt-(--scene-h) pb-10 sm:pb-14 lg:justify-center lg:py-24">
+            <div className="relative">
+              {/* Phones and tablets: the copy sits over the scene on a backdrop that fades out upwards. */}
+              <div
+                className="hero-scrim intro-fade pointer-events-none absolute -inset-x-5 -top-24 -bottom-10 -z-10 [--intro-delay:0.4s] sm:-inset-x-8 sm:-bottom-14 lg:hidden"
+                aria-hidden="true"
+              />
+              <p className="eyebrow eyebrow-light intro-rise [--intro-delay:0.5s]">{hero.eyebrow}</p>
+              <h1 className="intro-forge mt-5 max-w-[15ch] text-[2.375rem] leading-[1.02] font-semibold [--intro-delay:0.6s] sm:mt-6 sm:text-6xl lg:text-7xl">
+                {hyphenate(hero.title)}
+              </h1>
+              <p className="intro-rise mt-5 max-w-2xl text-lg leading-relaxed text-white/80 [--intro-delay:0.85s] sm:mt-7 sm:text-xl sm:leading-relaxed lg:text-white/75">
+                {hero.lead}
+              </p>
+              <div className="intro-rise mt-8 flex flex-col gap-3 [--intro-delay:1s] sm:mt-10 sm:flex-row">
+                <Button asChild size="lg">
+                  <Link to={href(paths.contact)}>
+                    {hero.primary}
+                    <ArrowRight aria-hidden="true" />
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="outlineLight">
+                  <Link to={href(paths.products)}>{hero.secondary}</Link>
+                </Button>
+              </div>
             </div>
           </div>
-          {/* The welding scene is anchored here: a band above the copy on phones and tablets, the right column on desktops. */}
+          {/* The arc is anchored here: in the scene band above the copy on phones and tablets (in its top right
+              corner once the intro has played), in the right column on desktops. */}
           <div
             ref={arcAnchor}
             aria-hidden="true"
-            className="order-first -mx-5 h-[clamp(14rem,40svh,20rem)] sm:-mx-8 sm:h-[22rem] lg:order-none lg:mx-0 lg:h-auto"
+            className="max-lg:absolute max-lg:inset-x-0 max-lg:top-0 max-lg:h-(--scene-h)"
           />
         </div>
       </div>
 
       <div className="relative border-t border-white/10 bg-steel-950">
-        <ul className="container-site grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="intro-rise container-site grid grid-cols-1 [--intro-delay:1.2s] sm:grid-cols-2 lg:grid-cols-4">
           {hero.badges.map((badge, index) => (
             <li
               key={badge}

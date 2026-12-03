@@ -28,8 +28,13 @@ export type SceneLayout = {
   /** Arc position in CSS pixels, relative to the canvas. */
   arcX: number;
   arcY: number;
-  /** Top of the plate's front face in CSS pixels. */
+  /** Top of the plate's front face in CSS pixels; at or below `height` the face is out of view. */
   edgeY: number;
+  /**
+   * Top of the frame that stays visible after the intro, in CSS pixels. The canvas may extend above it
+   * for the intro camera move; the crane girder is placed at this line when there is room.
+   */
+  top: number;
   /** Torch direction in radians, measured from the arc towards the handle. */
   torchAngle: number;
   /** Overall size factor, 1 at a 1440 px wide hero. */
@@ -228,7 +233,7 @@ export function createWeldingScene(canvas: HTMLCanvasElement) {
     const girderHeight = 40 * k;
     const trolleyHeight = TROLLEY_HEIGHT * unit;
     // The girder sits at the top of the frame when there is room, otherwise it slides up out of view.
-    const girderTop = Math.min(6 * k, blockTop - 16 * k - trolleyHeight - girderHeight);
+    const girderTop = Math.min(next.top + 6 * k, blockTop - 16 * k - trolleyHeight - girderHeight);
     const girderBottom = girderTop + girderHeight;
     const drumY = girderBottom + DRUM_Y * unit;
     const ropeLength = blockTop - drumY;

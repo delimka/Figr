@@ -156,6 +156,7 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
@@ -232,4 +233,105 @@
   & > * + * {
     margin-top: 1.1em;
   }
+}
+
+/* Home hero intro. The welding scene plays on its own for half a second, then the "camera" moves
+   and the copy flies in. It plays once per page load (a later in-app visit to the home page shows the
+   copy at once), any tap, scroll or key press brings the copy in immediately (see Hero in
+   routes/home.tsx), and visitors who prefer reduced motion get the final state straight away. */
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+    filter: blur(8px);
+  }
+}
+
+/* The headline lands glowing like freshly welded steel and cools to white. */
+@keyframes intro-forge {
+  0% {
+    opacity: 0;
+    transform: translateY(2.25rem);
+    filter: blur(12px);
+    color: #ffc58a;
+    text-shadow: 0 0 1.5rem rgb(255 128 40 / 0.95);
+  }
+  45% {
+    opacity: 1;
+    filter: blur(0);
+    color: #ffe0bf;
+    text-shadow: 0 0 1.25rem rgb(255 128 40 / 0.6);
+  }
+}
+
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-camera {
+  from {
+    translate: calc(-1 * var(--cam-x)) var(--cam-y);
+    scale: var(--cam-zoom);
+  }
+}
+
+@utility intro-rise {
+  animation: intro-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--intro-delay, 0.5s) both;
+}
+
+@utility intro-forge {
+  animation: intro-forge 1.3s cubic-bezier(0.16, 1, 0.3, 1) var(--intro-delay, 0.5s) both;
+}
+
+@utility intro-fade {
+  animation: intro-fade 1.2s ease-out var(--intro-delay, 0.5s) both;
+}
+
+@utility intro-camera {
+  animation: intro-camera 1.6s cubic-bezier(0.65, 0, 0.35, 1) var(--intro-delay, 0.3s) both;
+}
+
+html.intro-seen :is(.intro-rise, .intro-forge, .intro-fade, .intro-camera) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.intro-rise, .intro-forge, .intro-fade, .intro-camera) {
+    animation: none !important;
+  }
+}
+
+/* Canvas of the home hero scene. On phones and tablets it is larger than the hero (up and to the right),
+   so the intro can open with the arc in the middle of the screen and then move it to the top right
+   corner, making room for the copy. On desktops the scene settles from a slight zoom instead. */
+@utility hero-scene {
+  --cam-x: 0px;
+  --cam-y: 0px;
+  --cam-zoom: 1.06;
+  position: absolute;
+  top: calc(-1 * var(--cam-y));
+  left: 0;
+  z-index: -20;
+  width: calc(100% + var(--cam-x));
+  height: calc(100% + var(--cam-y));
+  transform-origin: var(--arc-x, 70%) var(--arc-y, 60%);
+
+  @media (width < 64rem) {
+    --cam-x: 22vw;
+    --cam-y: 24svh;
+    --cam-zoom: 1;
+  }
+}
+
+/* Dark backdrop behind the hero copy on phones and tablets, fading out towards the scene above. */
+@utility hero-scrim {
+  background: linear-gradient(
+    to bottom,
+    rgb(14 17 20 / 0) 0,
+    rgb(14 17 20 / 0.55) 3rem,
+    rgb(14 17 20 / 0.8) 6rem,
+    rgb(14 17 20 / 0.92) 100%
+  );
 }

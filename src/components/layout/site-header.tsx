@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, Clock, Mail, MapPin, Menu, Phone } from 'lucide-react';
+import { Accordion as AccordionPrimitive } from 'radix-ui';
+import { ArrowRight, ChevronDown, Clock, Mail, MapPin, Menu, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   NavigationMenu,
@@ -184,12 +185,33 @@ function DesktopNav() {
 
 function MobileNav() {
   const { m, href } = useSite();
+  const location = useLocation();
+  const section = splitLocalePath(location.pathname).path.split('/')[0];
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const linkClass =
-    'flex min-h-11 items-center rounded-md px-3 text-base font-semibold transition-colors hover:bg-accent';
+    'flex min-h-11 items-center rounded-md px-3 text-base font-semibold transition-colors hover:bg-accent aria-[current=page]:text-brand-ink';
   const subLinkClass =
-    'flex min-h-10 items-center rounded-md px-3 text-[0.9375rem] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground';
+    'flex min-h-10 items-center rounded-md px-3 text-[0.9375rem] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:font-semibold aria-[current=page]:text-brand-ink';
+  const current = (to: string) => (location.pathname === to ? 'page' : undefined);
+  const groups = [
+    {
+      key: 'products',
+      label: m.nav.products,
+      links: [
+        { to: href(paths.products), label: m.nav.allProducts },
+        ...productIds.map((id) => ({ to: href(paths.product(id)), label: m.products.items[id].name })),
+      ],
+    },
+    {
+      key: 'services',
+      label: m.nav.services,
+      links: [
+        { to: href(paths.services), label: m.nav.allServices },
+        ...serviceIds.map((id) => ({ to: href(paths.service(id)), label: m.services.items[id].name })),
+      ],
+    },
+  ];
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -207,36 +229,65 @@ function MobileNav() {
           </Link>
         </SheetHeader>
         <nav aria-label={m.nav.mainNavigation} className="grid gap-1 px-3 py-4">
-          <Link to={href()} onClick={close} className={linkClass}>
+          <Link to={href()} onClick={close} aria-current={current(href())} className={linkClass}>
             {m.nav.home}
           </Link>
-          <Link to={href(paths.products)} onClick={close} className={linkClass}>
-            {m.nav.products}
-          </Link>
-          <div className="mb-2 ml-3 grid border-l pl-2">
-            {productIds.map((id) => (
-              <Link key={id} to={href(paths.product(id))} onClick={close} className={subLinkClass}>
-                {m.products.items[id].name}
-              </Link>
+          {/* Products and services fold out on tap, so the whole menu fits on one screen. */}
+          <AccordionPrimitive.Root type="single" collapsible className="grid gap-1">
+            {groups.map((group) => (
+              <AccordionPrimitive.Item key={group.key} value={group.key}>
+                <AccordionPrimitive.Header asChild>
+                  <div>
+                    <AccordionPrimitive.Trigger
+                      className={cn(
+                        linkClass,
+                        'group w-full cursor-pointer justify-between gap-3 text-left',
+                        section === group.key && 'text-brand-ink',
+                      )}
+                    >
+                      {group.label}
+                      <ChevronDown
+                        className="size-5 shrink-0 text-muted-foreground transition-transform duration-200 group-data-[state=open]:rotate-180"
+                        aria-hidden="true"
+                      />
+                    </AccordionPrimitive.Trigger>
+                  </div>
+                </AccordionPrimitive.Header>
+                <AccordionPrimitive.Content className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
+                  <div className="mb-2 ml-3 grid border-l pt-1 pl-2">
+                    {group.links.map((link) => (
+                      <Link
+                        key={link.to}
+                        to={link.to}
+                        onClick={close}
+                        aria-current={current(link.to)}
+                        className={subLinkClass}
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
+                  </div>
+                </AccordionPrimitive.Content>
+              </AccordionPrimitive.Item>
             ))}
-          </div>
-          <Link to={href(paths.services)} onClick={close} className={linkClass}>
-            {m.nav.services}
-          </Link>
-          <div className="mb-2 ml-3 grid border-l pl-2">
-            {serviceIds.map((id) => (
-              <Link key={id} to={href(paths.service(id))} onClick={close} className={subLinkClass}>
-                {m.services.items[id].name}
-              </Link>
-            ))}
-          </div>
-          <Link to={href(paths.gallery)} onClick={close} className={linkClass}>
+          </AccordionPrimitive.Root>
+          <Link
+            to={href(paths.gallery)}
+            onClick={close}
+            aria-current={current(href(paths.gallery))}
+            className={linkClass}
+          >
             {m.nav.gallery}
           </Link>
-          <Link to={href(paths.about)} onClick={close} className={linkClass}>
+          <Link to={href(paths.about)} onClick={close} aria-current={current(href(paths.about))} className={linkClass}>
             {m.nav.about}
           </Link>
-          <Link to={href(paths.contact)} onClick={close} className={linkClass}>
+          <Link
+            to={href(paths.contact)}
+            onClick={close}
+            aria-current={current(href(paths.contact))}
+            className={linkClass}
+          >
             {m.nav.contact}
           </Link>
         </nav>
