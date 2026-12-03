@@ -1,146 +1,409 @@
 {
-  "navBar": {
+  "nav": {
     "home": "Avaleht",
-    "services": "Teenused",
-    "production": "Tootmine",
-    "installation": "Paigaldus",
-    "maintenance": "Hooldus",
-    "metalWork": "Metallitööd",
     "products": "Tooted",
-    "consoleCranes": "Konsoolkraanid",
-    "gantryCranes": "Väravakraanad",
-    "overheadCranes": "Ülakraanad",
-    "mechanicalEngineering": "Mehaanikatehnika",
+    "services": "Teenused",
     "projects": "Projektid",
-    "contacts": "Kontaktid",
-    "gallery": "Gallerii",
-    "ourProjects":"Meie Projektid"
+    "gallery": "Galerii",
+    "about": "Meist",
+    "contact": "Kontakt",
+    "menu": "Ava men??",
+    "close": "Sulge men??",
+    "language": "Keel",
+    "skip": "Liigu sisu juurde"
   },
-  "hero": {
-    "description": "Täpsest monteerimisest sujuva paigalduse, põhjaliku hoolduse kuni põhjalike remonditöödeni - meil on teie kraanavajadused kaetud. Meie ekspertiis hõlmab spetsialiseeritud pinnakattematerjale suurema vastupidavuse tagamiseks.",
-    "learnMore": "Lisateave"
-  },
-  "companyInfo": {
-    "completedProjects": "Valminud projektid",
-    "yearsInBusiness": "Aastad äris",
-    "activities": [
-      {
-        "title": "Ehitus ja paigaldus",
-        "description": "Ekspertide ehitus ja paigaldus tugevatele kraanadele nõudlikes keskkondades.",
-        "icon": "icon1"
-      },
-      {
-        "title": "Kraana hooldus ja remont",
-        "description": "Põhjalikud teenused kraanade hoolduseks, tagades usaldusväärsuse ja pika eluea.",
-        "icon": "icon2"
-      },
-      {
-        "title": "Pindade katmine ja taastamine",
-        "description": "Kvaliteetne pindade katmine ja taastamine kraanade säilitamiseks.",
-        "icon": "icon3"
-      }
-    ],
-    "mainHeading": "Metallilahendused püsivate infrastruktuuride loomiseks"
-  },
-  "aboutUs": {
-    "aboutHeading": "MEIST",
-    "subHeading": "Meie teadmistega tagame edu",
-    "description": "Toome üle 17-aastase kogemuse kraana- ja metalliehitustööstustesse, spetsialiseerudes tugevate kraanade ning teiste metallkonstruktsioonide valmistamisele, paigaldamisele ja hooldamisele. Üle 1200 lõpetatud projekti kogemusega pühendume tipptasemel lahenduste pakkumisele. Meie kõikehõlmavad teenused hõlmavad ehitust, paigaldust, hooldust, remonti ja pinnakatet, tagades teie seadmete pikaajalise vastupidavuse ja usaldusväärsuse. Usaldage meid ja saate tipptulemused igas kraanahoolduse aspektis."
-  },
-  "services": {
-    "maintenance": {
-      "heading": "Hooldus",
-      "description": "Kvaliteedile keskendudes pakume ekspertiisi remondi ja professionaalse pinnakatte osas kraanadele, suurendades nende vastupidavust ja pikendades nende kasutusiga."
-    },
-    "production": {
-      "heading": "Tootmine",
-      "description": "Alates põhjalikust hooldusest kuni täpse kokkupanekuni hõlmavad meie teenused iga kraanatootmise aspekti, tagades tipptasemel jõudluse ja ohutuse."
-    },
-    "installation": {
-      "heading": "Paigaldus",
-      "description": "Meie kogenud meeskond on spetsialiseerunud kraanade täpsele paigaldamisele, tagades sujuva integreerimise ja optimaalse funktsionaalsuse teie operatsioonide jaoks."
-    },
-    "buttonAriaLabel": "Nupp täiendava teabe saamiseks"
-  },
-  "project": {
-    "headingTop": "Meie tööd",
-    "subHeading": "Meie eriprojektid",
-    "heading": "Projekt",
-    "description": "Projekti kirjeldus",
-    "buttonText": "Loe rohkem"
-  },
-  "contacts": {
+  "common": {
+    "quote": "Arutame teie projekti",
+    "explore": "Tutvu toodetega",
+    "details": "Vaata l?hemalt",
+    "allProducts": "K?ik tooted",
+    "allServices": "K?ik teenused",
+    "allProjects": "Vaata meie projekte",
+    "learn": "Tutvu FIGR-iga",
+    "back": "Tagasi avalehele",
+    "close": "Sulge",
+    "previous": "Eelmine foto",
+    "next": "J?rgmine foto",
+    "zoom": "Suurenda fotot",
+    "related": "Teised lahendused",
+    "specs": "Tehniline ?levaade",
+    "variants": "Lahendus teie t??kohale",
+    "included": "Mida me teeme",
+    "process": "Teie ideest t??tava lahenduseni",
+    "request": "R??kige oma vajadustest",
+    "custom": "Vastavalt teie n?uetele",
+    "since": "Insenertehnilised lahendused aastast 2006",
+    "location": "Laagri, Eesti",
+    "rights": "K?ik ?igused kaitstud.",
+    "privacy": "Privaatsus",
+    "registration": "Registrikood",
+    "vat": "KMKR",
     "phone": "Telefon",
     "email": "E-post",
-    "address": "Aadress"
+    "address": "Meie aadress",
+    "hours": "E?R, 08:00?17:00",
+    "hoursLabel": "T??aeg",
+    "directions": "Vaata teekonda",
+    "optional": "valikuline",
+    "loading": "Laadimine?"
   },
-  "quoteForm": {
-    "heading": {
-      "appointment": "Kohtumine",
-      "requestQuote": "Päring hinnapakkumise saamiseks"
+  "home": {
+    "eyebrow": "T?STESEADMED JA METALLKONSTRUKTSIOONID",
+    "title": "Loodud t?stma.",
+    "accent": "Ehitatud kestma.",
+    "description": "Eritellimusel t?steseadmed ja metallkonstruktsioonid. Esimesest joonisest tootmise, paigalduse ja katsetamiseni ? ?ks kogenud partner.",
+    "imageAlt": "Paigaldatud sildkraanad tootmishoones",
+    "imageCaption": "P?ris projektid. T?pne insenerit??.",
+    "strip": [
+      "Eesti tootmine",
+      "Teie m??tude j?rgi",
+      "Paigaldus ja katsetamine"
+    ],
+    "productLabel": "?IGE SEADE TEIE T??KS",
+    "productTitle": "Suured ?lesanded.\nT?psed lahendused.",
+    "productDescription": "?ksikust t??kohast terve tootmishooneni. Leiame t?stelahenduse, mis sobib teie t??korraldusega.",
+    "aboutLabel": "FIGHT AGAINST GRAVITY",
+    "aboutTitle": "Teie ?lesanne.\nMeie insenerit??.",
+    "aboutDescription": "FIGR on Laagris tegutsev Eesti tootmisettev?te. Alates 2006. aastast valmistame t?steseadmeid ja metallkonstruktsioone Eesti ning Soome t??kodadele ja t??stusettev?tetele.",
+    "facts": [
+      {
+        "value": "2006",
+        "label": "Asutatud Eestis"
+      },
+      {
+        "value": "EE + FI",
+        "label": "Meie peamised turud"
+      },
+      {
+        "value": "Laagri",
+        "label": "Meie tootmisbaas"
+      }
+    ],
+    "servicesLabel": "?KS PARTNER KOGU PROTSESSIKS",
+    "servicesTitle": "Rohkem kui tootmine.",
+    "servicesDescription": "Tulemus peitub detailides. ?hendame valmistamise, paigalduse objektil ja seadmete katsetamise.",
+    "projectsLabel": "MEIE T?? PRAKTIKAS",
+    "projectsTitle": "Valmistatud.\nPaigaldatud. T??s.",
+    "projectsDescription": "Valik p?ris t?id FIGR-i t??kojast ja klientide objektidelt."
+  },
+  "products": {
+    "label": "TOOTED",
+    "title": "T?stelahendused.\nTeie t?? j?rgi.",
+    "description": "Seadmed, mis arvestavad teie koorma, ruumi ja igap?evase t??ga. Aitame enne tootmist leida sobiva lahenduse.",
+    "note": "L?plik t?stev?ime, m??tmed ja varustus lepitakse kokku projekti j?rgi. Saatke joonised v?i kirjeldage koormat ja t??ruumi.",
+    "items": {
+      "jib": {
+        "title": "Konsoolkraanad",
+        "short": "T?pne t?stmine. Just seal, kus vaja.",
+        "description": "Seinale kinnitatavad, eraldiseisvad ja liigendnoolega konsoolkraanad t??kohtadele, t??kodadesse ning tootmisaladele.",
+        "body": "Tooge t?stev?ime otse t??kohale. Kohandame kraana hoone, vaba ruumi ja teisaldatava koorma j?rgi ning valime teie t??ks sobiva kinnituse ja ajami.",
+        "specs": [
+          [
+            "T?stev?ime",
+            "125?5000 kg"
+          ],
+          [
+            "Standardne noole pikkus",
+            "2?6 m"
+          ],
+          [
+            "P??rdeajam",
+            "Mehaaniline v?i elektriline"
+          ],
+          [
+            "Kinnitus",
+            "Seinale v?i eraldi postile"
+          ]
+        ],
+        "variants": [
+          "Seinakinnitusega kraanad sobivale kandekonstruktsioonile.",
+          "Eraldiseisvad postkraanad vastavalt t??koha paigutusele.",
+          "Liigendnoolega lahendused takistustega t??ruumi jaoks."
+        ]
+      },
+      "gantry": {
+        "title": "Pukk-kraanad",
+        "short": "Tugev raam. Paindlik t??ruum.",
+        "description": "Mobiilsed ja statsionaarsed pukk-kraanas?steemid tootmishoonetesse, t??kodadesse ja ladudesse.",
+        "body": "Pukk-kraana t?stemehhanism toetub oma kanderaamile. Valmistame mobiilseid ja statsionaarseid lahendusi ning teostame paigaldust koos kraanateede ehituse ja vajadusel raadiojuhtimisega.",
+        "specs": [
+          [
+            "Lahendus",
+            "Mobiilne v?i statsionaarne"
+          ],
+          [
+            "Konstruktsioon",
+            "T??stuslik terasraam"
+          ],
+          [
+            "Mobiilsed s?steemid",
+            "Lukustatavad pol?uretaanrattad"
+          ],
+          [
+            "M??tmed ja t?stev?ime",
+            "Vastavalt projektile"
+          ]
+        ],
+        "variants": [
+          "Mobiilsed s?steemid t??ruumis sobivasse kohta paigutamiseks.",
+          "Statsionaarsed raamid kindla t?ste- ja teisaldusala jaoks.",
+          "Kraanateed, kandekonstruktsioonid ja juhtimine vastavalt objektile."
+        ]
+      },
+      "beams": {
+        "title": "Traaversid ja t?stetalad",
+        "short": "?ige tasakaal igale koormale.",
+        "description": "Eritellimusel lineaarsed traaversid, H-raamid, BIG-BAG-raamid ja reguleeritavad t?stes?steemid.",
+        "body": "Koorma kuju ja raskuskese m??ravad sobiva t?stmisviisi. Valmistame traaverseid ja t?stetalasid vastavalt ?lesandele ning m??rame t?stepunktid ja m??tmed koorma j?rgi.",
+        "specs": [
+          [
+            "T??bid",
+            "Lineaarsed, H-raamid, BIG-BAG"
+          ],
+          [
+            "Lahendus",
+            "Fikseeritud v?i reguleeritav"
+          ],
+          [
+            "Kasutus",
+            "T??stus, ehitus ja sadamad"
+          ],
+          [
+            "M??tmed ja t?stev?ime",
+            "Vastavalt koormale"
+          ]
+        ],
+        "variants": [
+          "Lineaarsed traaversid koormuse jaotamiseks t?stepunktide vahel.",
+          "H-kujulised ja BIG-BAG-raamid erilahendusteks.",
+          "Reguleeritavad s?steemid muutuvate koormam??tmete jaoks."
+        ]
+      },
+      "overhead": {
+        "title": "Sildkraanas?steemid",
+        "short": "Rohkem v?imalusi teie tootmisruumile.",
+        "description": "Kraanas?steemid, kraanateed ja kandekonstruktsioonid t??stuslikuks t?stmiseks ning teisaldamiseks.",
+        "body": "Sildkraanas?steem liigutab koormaid t??alas, j?ttes p?randapinna tootmise jaoks vabaks. Lahenduse valimisel arvestame hoone, vajaliku teenindusala ja kasutustingimustega.",
+        "specs": [
+          [
+            "Kasutus",
+            "Tootmine ja laondus"
+          ],
+          [
+            "T?? ulatus",
+            "Kraana, kraanateed ja kandekonstruktsioonid"
+          ],
+          [
+            "Paigaldus",
+            "Kliendi objektil"
+          ],
+          [
+            "Lahendus",
+            "Vastavalt hoonele ja t??le"
+          ]
+        ],
+        "variants": [
+          "Hoonele kohandatud kraanateed ja terasest kandekonstruktsioonid.",
+          "Kraanas?steemi montaa? ja joondamine objektil.",
+          "Seadmete kontroll ja koormuskatsed kokkulepitud t??mahus."
+        ]
+      }
+    }
+  },
+  "services": {
+    "label": "TEENUSED",
+    "title": "Joonisest.\nTootmisp?randani.",
+    "description": "T??stuslikud teenused ja metallit??d, mille keskmes on teie t?ste?lesanne, t?pne koostamine ja ohutu kasutamine.",
+    "items": {
+      "production": {
+        "title": "Tootmine ja metallit??d",
+        "short": "T?psus algab t??kojast.",
+        "description": "Keevitus, lukksepat??d ning eritellimusel teraskonstruktsioonide ja t?steseadmete valmistamine.",
+        "body": "Valmistame ?ksiktooteid ja keerukaid metallkonstruktsioone vastavalt joonistele ning tehnilistele n?uetele. Keevitamisel ja koostamisel p??rame t?helepanu m??tmetele, tolerantsidele ja edasisele montaa?ile.",
+        "bullets": [
+          "Keevitus ja metallit??d tehniliste jooniste j?rgi.",
+          "Teraskonstruktsioonide ja s?lmede sobitamine ning koostamine.",
+          "Eritellimusel t?steseadmed ja ?ksikud metallitooted.",
+          "Keevitust??d ISO 1090 ja ISO 3834 n?uete kohaselt."
+        ]
+      },
+      "installation": {
+        "title": "Paigaldus ja montaa?",
+        "short": "Iga detail oma kohal.",
+        "description": "Kraanade, kraanateede ja terasest kandekonstruktsioonide paigaldus objektil.",
+        "body": "T?stes?steemi t?? s?ltub t?psest paigaldusest. Monteerime kraanad ja kraanateed kliendi objektil, joondame konstruktsioonid ning korraldame t??d tehnilisi ja ohutusn?udeid arvestades.",
+        "bullets": [
+          "Kraanade ja t?steseadmete paigaldus.",
+          "Kraanateede ja kandekonstruktsioonide montaa?.",
+          "Joondamine ja s?lmede sobitamine kliendi objektil.",
+          "Paigalduse ja ?leandmisn?uete koosk?lastamine."
+        ]
+      },
+      "maintenance": {
+        "title": "Kontroll ja katsetamine",
+        "short": "Kindlus igal t?stel.",
+        "description": "Kraanade ja t?stevahendite tehniline kontroll, koormuskatsed ning dokumentatsioon.",
+        "body": "Seadmete seisukorra kontroll ja koormuskatsed on vastutustundliku kasutamise osa. Teostame kraanade ja t?stevahendite tehnilist kontrolli ning koormuskatseid ja vormistame tehtud t??de dokumentatsiooni.",
+        "bullets": [
+          "T?steseadmete perioodiline tehniline kontroll.",
+          "Kraanade ja t?stevahendite koormuskatsed.",
+          "Kontrollaktid ja tehniline dokumentatsioon.",
+          "Seadmete seisukorra ning edasiste t??de vajaduse hindamine."
+        ]
+      }
     },
-    "formFields": {
-      "fullName": "Täisnimi",
-      "fullNameWarning": "Palun sisestage oma täisnimi.",
-      "phone": "Telefon",
-      "phoneWarning": "Palun sisestage oma telefoninumber.",
-      "email": "E-post",
-      "emailWarning": "Palun sisestage kehtiv e-posti aadress.",
-      "selectService": "Valige teenus",
-      "serviceOptions": {
-        "choose": "Vali...",
-        "service1": "Teenus 1",
-        "service2": "Teenus 2",
-        "service3": "Teenus 3",
-        "warning": "Palun valige teenus."
-      },
-      "message": "Sõnum",
-      "submitBtn": "Esita",
-      "messageWarning": "Palun sisestage sõnum."
-    },
-    "sideInfo": [
+    "steps": [
       {
-        "title": "Ehitus ja paigaldus",
-        "description": "Ekspertehitus ja paigaldus vastupidavatele kraanadele nõudlikes keskkondades.",
-        "icon": "icon4"
+        "title": "Selgitame ?lesande",
+        "description": "Saatke joonised, koorma andmed ja t??ruumi m??tmed. Arutame kasutustingimusi."
       },
       {
-        "title": "Kraana hooldus ja remont",
-        "description": "Põhjalikud teenused kraana korrashoiuks, tagades usaldusväärsuse ja pika eluea.",
-        "icon": "icon5"
+        "title": "Lepime lahenduse kokku",
+        "description": "M??rame konfiguratsiooni, t??mahu ning tootmise ja paigalduse n?uded."
       },
       {
-        "title": "Pinnakatte ja renoveerimine",
-        "description": "Kõrgekvaliteetne pinnakate ja renoveerimine kraanade säilitamiseks.",
-        "icon": "icon6"
+        "title": "Valmistame ja paigaldame",
+        "description": "Tootmine, paigaldus ja katsetamine toimuvad vastavalt kokkulepitud projektile."
       }
     ]
   },
+  "about": {
+    "label": "FIGR-IST",
+    "title": "Insenerikogemus.\nPraktiline l?henemine.",
+    "description": "Eesti tootmisettev?te, mis leiab gravitatsioonile praktilisi vastuseid juba 2006. aastast.",
+    "heading": "Hea insenerit?? algab teie t?? m?istmisest.",
+    "paragraphs": [
+      "FIGR O? valmistab t??stuslikke t?steseadmeid ja eritellimusel metallkonstruktsioone. Meie tootmisbaas Laagris, Tallinna piiril, ?hendab meid klientidega ?le Eesti ja Soome.",
+      "Meie meeskond ?hendab tootmise, keevituse, lukksepat??d ja paigalduse objektil. Teenindame nii t??kodasid kui ka suuri t??stusettev?tteid, kohandades lahenduse koorma, hoone ja t??protsessi j?rgi.",
+      "Fight Against Gravity on meie insenertehniline p?him?te: kui standardne kataloogitoode ei sobi, loome lahenduse tegelikule ?lesandele."
+    ],
+    "values": [
+      {
+        "title": "Teie ?lesande j?rgi",
+        "description": "?ksiktooted ja erikonstruktsioonid teie jooniste ning t??ruumi j?rgi."
+      },
+      {
+        "title": "Koordineeritud protsess",
+        "description": "Valmistamine, transport, montaa? ja katsetamine kokkulepitud projekti raames."
+      },
+      {
+        "title": "Kogenud spetsialistid",
+        "description": "Sertifitseeritud keevitajad ning paigaldus- ja t?stet??deks kvalifitseeritud spetsialistid."
+      }
+    ]
+  },
+  "projects": {
+    "label": "PROJEKTID JA GALERII",
+    "title": "Meie t??\nr??gib enda eest.",
+    "description": "P?ris fotod t??kojast, tarnetest ja paigaldusobjektidelt. Tutvuge FIGR-i t?stes?steemide ning metallkonstruktsioonidega.",
+    "galleryTitle": "Vaadake detaile\nl?hemalt.",
+    "galleryDescription": "P?ris fotod FIGR-i seadmetest, tootmisest ja montaa?ist.",
+    "filters": {
+      "all": "K?ik t??d",
+      "cranes": "Kraanas?steemid",
+      "metalwork": "Metallit??d",
+      "installation": "Paigaldus ja tarne"
+    },
+    "count": "{{count}} fotot",
+    "empty": "Selles kategoorias pole veel fotosid.",
+    "photoLabel": "Projektifoto",
+    "captions": {
+      "1": "Terasest kandekonstruktsioonid tootmishoones",
+      "2": "Tarnimiseks pakitud kraanakomponendid",
+      "3": "Transpordiks ettevalmistatud kraanadetailid",
+      "4": "Transpordiks ettevalmistatud kraanakomponendid",
+      "5": "Kraanakomponentide teisaldamine t??koja juures",
+      "6": "Kraanas?steemi ettevalmistus ja tarne",
+      "7": "Valmistatud kraanakonstruktsioonid t??kojas",
+      "8": "Sildkraana tootmishoonest",
+      "9": "Valmistatud kraanakomponendid",
+      "10": "Valmistatud t?stevahendid",
+      "11": "Sildkraanas?steemide paigaldus objektil",
+      "12": "Paigaldatud sildkraanad tootmishoones",
+      "13": "Eritellimusel t?steseade",
+      "14": "Kraanas?steemi paigaldus objektil",
+      "15": "Kraanakonstruktsiooni laadimine tarnimiseks"
+    }
+  },
+  "cta": {
+    "label": "ARUTAME TEIE PROJEKTI",
+    "title": "Keeruline t?ste?lesanne?\nLeiame teie lahenduse.",
+    "description": "R??kige, mida t?state, kus t??tate ja mida soovite muuta. Lepime koos j?rgmise sammu kokku."
+  },
+  "contact": {
+    "label": "KONTAKT",
+    "title": "Teie j?rgmine projekt\nalgab siit.",
+    "description": "R??kige otse meeskonnaga, kes aitab teie t?stelahenduse m??ratleda ja valmistada.",
+    "person": "Pavel Pissarenko",
+    "personRole": "Projektip?ringud",
+    "formTitle": "R??kige oma projektist",
+    "formDescription": "Lisage koorma mass, t?stek?rgus ja vaba ruumi m??tmed v?i kirjeldage vajalikke metallit?id.",
+    "name": "Teie nimi",
+    "company": "Ettev?te",
+    "email": "E-post",
+    "phone": "Telefon",
+    "service": "Mida te vajate?",
+    "choose": "Valige lahendus",
+    "other": "Muu / vajan n?u",
+    "message": "Projekti kirjeldus",
+    "consent": "Olen tutvunud privaatsusteabega ja n?ustun andmete kasutamisega minu p?ringule vastamiseks.",
+    "submit": "Koosta p?ring",
+    "send": "Saada p?ring",
+    "sending": "Saatmine?",
+    "emailNote": "Vorm koostab e-kirja FIGR-ile. Vaadake see oma e-posti rakenduses ?le ja saatke teele. Joonised saate lisada seal.",
+    "ready": "P?ring on koostatud. Avage e-posti rakendus, et kiri ?le vaadata ja saata, v?i kopeerige allolev tekst.",
+    "openEmail": "Ava e-posti rakendus",
+    "copy": "Kopeeri p?ring",
+    "copied": "P?ring kopeeritud",
+    "copyFailed": "Valige ja kopeerige allolev p?ringu tekst.",
+    "sent": "Teie p?ring on saadetud. T?name, et v?tsite FIGR-iga ?hendust.",
+    "error": "P?ringut ei ?nnestunud saata. Proovige uuesti v?i saatke meile e-kiri.",
+    "required": "Palun t?itke see v?li.",
+    "invalidEmail": "Sisestage kehtiv e-posti aadress.",
+    "shortMessage": "Kirjeldage projekti v?hemalt 20 t?hem?rgiga.",
+    "consentRequired": "Palun n?ustuge andmete kasutamisega p?ringule vastamiseks.",
+    "subject": "Projektip?ring",
+    "privacyLink": "Lugege privaatsusteavet",
+    "direct": "Soovite r??kida?",
+    "directDescription": "Helistage t??ajal v?i kirjutage otse meie e-posti aadressile.",
+    "formUnavailable": "P?ringuteenus pole saadaval. V?ite selle asemel koostada e-kirja.",
+    "retryEmail": "Koosta e-kiri"
+  },
+  "privacy": {
+    "label": "PRIVAATSUS",
+    "title": "Teie p?ring.\nTeie andmed.",
+    "description": "Kuidas kasutatakse selle veebilehe kaudu jagatud teavet.",
+    "sections": [
+      {
+        "title": "Kes saab teie p?ringu",
+        "text": "Projektip?ringud saab FIGR O?, registrikood 11310198, aadressil pavel.pissarenko@figr.ee. Andmetega seotud k?simused saatke samale aadressile."
+      },
+      {
+        "title": "Teave, mida jagate",
+        "text": "P?ring v?ib sisaldada teie nime, ettev?tet, e-posti, telefoni ja projekti kirjeldust. Kasutame andmeid vastamiseks ja soovitud t?? arutamiseks. ?rge lisage tundlikke isikuandmeid."
+      },
+      {
+        "title": "P?ringu saatmine",
+        "text": "Vaikimisi koostab vorm kirja teie e-posti rakenduses. Kiri saadetakse ainult siis, kui selle seal ise teele panete. Kui otsesaatmine on lubatud, saadab vorm sama p?ringu seadistatud teenusele ja kinnitab eduka vastuse."
+      },
+      {
+        "title": "Kohalikud eelistused ja v?lised lingid",
+        "text": "Veebileht salvestab brauserisse ainult keelevaliku. Veebileht ise ei sisalda reklaami- ega anal??tikaj?lgijaid. Kaardi- ja e-posti lingid avavad v?lised rakendused, millele kehtivad nende privaatsustingimused."
+      },
+      {
+        "title": "K?simused andmete kohta",
+        "text": "FIGR-ile saadetud andmetega tutvumiseks, nende parandamiseks v?i kustutamiseks kirjutage aadressile pavel.pissarenko@figr.ee. Teavet v?ib olla vaja s?ilitada pooleliolevate t??de v?i kohaldatavate kohustuste t?itmiseks."
+      }
+    ]
+  },
+  "notFound": {
+    "title": "See leht on haardeulatusest v?ljas.",
+    "description": "Aadress v?ib olla muutunud. Tutvuge meie t?stelahendustega v?i naaske avalehele."
+  },
   "footer": {
-    "socialNetworksText": "Ühendage meiega sotsiaalsetes võrgustikes:",
-    "aboutFigr": {
-      "heading": "FIGR",
-      "description": "Kõrgekvaliteetsete metallkonstruktsioonide loomiseks, ühendades usaldusväärsuse ja professionaalsuse kaasaegse tehnoloogiaga, pöörduge meie poole."
-    },
-    "products": {
-      "heading": "Tooted",
-      "items": [
-        {
-          "label": "Konsoolkraanid"
-        },
-        {
-          "label": "Pealmised kranid"
-        },
-        {
-          "label": "Portaal- / poolportaalkranid"
-        },
-        {
-          "label": "Mehaanikatehnika"
-        }
-      ]
-    },
-    "contact": "Kontaktid"
+    "description": "T?steseadmed ja eritellimusel metallkonstruktsioonid. Teie t?? j?rgi.",
+    "navigation": "Tutvu",
+    "contact": "V?tke ?hendust",
+    "tagline": "FIGHT AGAINST GRAVITY"
   }
-  
-
 }

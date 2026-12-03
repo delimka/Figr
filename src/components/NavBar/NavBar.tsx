@@ -99,7 +99,11 @@ const NavBar = () => {
                 {t("navBar.maintenance")}
               </NavDropdown.Item>
               <NavDropdown.Divider />
-              <NavDropdown.Item aria-label="Metal Work">
+              <NavDropdown.Item
+                as={NavLink}
+                onClick={() => setExpanded(false)}
+                to="/maintenance"
+              >
                 {t("navBar.metalWork")}
               </NavDropdown.Item>
             </NavDropdown>

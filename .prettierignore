@@ -1,0 +1,7 @@
+dist
+dist-server
+node_modules
+.firebase
+src/assets
+public
+package-lock.json

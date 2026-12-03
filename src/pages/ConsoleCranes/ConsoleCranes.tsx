@@ -20,8 +20,14 @@ const benefits = [
   "Cost-effective solutions tailored to client needs",
 ];
 
-const icons = [PiCraneTowerFill, PiCraneFill, MdBuild, FaWrench, FaIndustry, MdConstruction];
-
+const icons = [
+  FaWrench,
+  PiCraneTowerFill,
+  MdConstruction,
+  FaIndustry,
+  MdBuild,
+  PiCraneFill,
+];
 const hangingCraneItems = [
   {
     imgSrc: consoleCrane1,

@@ -1,141 +1,40 @@
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-import { lazy, Suspense } from "react";
-import NavBar from "./components/NavBar/NavBar.tsx";
-import Footer from "./components/Footer/Footer.tsx";
-import Loader from "./helpers/loader.tsx";
-import PageWrapper from "./components/PageWrapper/PageWrapper.tsx";
-import { NavBarVisibilityProvider } from "./context/NavBarVisibilityContext.tsx"; // Импортируйте контекст
+import { Suspense } from 'react';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { LanguageRedirect, SiteLayout } from '@/components/layout/site-layout';
+import { localePath, preferredLanguage } from '@/lib/routes';
+import { AboutPage } from '@/routes/about';
+import { ContactPage } from '@/routes/contact';
+import { GalleryPage } from '@/routes/gallery';
+import { HomePage } from '@/routes/home';
+import { NotFoundPage } from '@/routes/not-found';
+import { PrivacyPage } from '@/routes/privacy';
+import { ProductPage, ProductsPage } from '@/routes/products';
+import { ServicePage, ServicesPage } from '@/routes/services';
 
-const Hero = lazy(() => import("./components/Hero/Hero.tsx"));
-const Services = lazy(() => import("./components/Services/Services.tsx"));
-const Projects = lazy(() => import("./components/Projects/Projects.tsx"));
-const AboutUs = lazy(() => import("./components/AboutUs/AboutUs.tsx"));
-const QuoteForm = lazy(() => import("./components/QuoteForm/QuoteForm.tsx"));
-const Contacts = lazy(() => import("./components/Contacts/Contacts.tsx"));
-const CompanyInfo = lazy(
-  () => import("./components/CompanyInfo/CompanyInfo.tsx")
-);
-const Installation = lazy(
-  () => import("./pages/Installation/Installation.tsx")
-);
-const Production = lazy(() => import("./pages/Production/Production.tsx"));
-const Maintenance = lazy(() => import("./pages/Maintenance/Maintenance.tsx"));
-const ConsoleCranes = lazy(
-  () => import("./pages/ConsoleCranes/ConsoleCranes.tsx")
-);
-const GantryCranes = lazy(
-  () => import("./pages/GantryCranes/GantryCranes.tsx")
-);
-const OverheadCranes = lazy(
-  () => import("./pages/OverheadCranes/OverheadCranes.tsx")
-);
+function RootRedirect() {
+  return <Navigate to={localePath(preferredLanguage())} replace />;
+}
 
-const Contact = lazy(() => import("./pages/Contact/Contact.tsx"));
-const OurProjects = lazy(() => import("./pages/OurProjects/OurProjects.tsx"));
-const Gallery = lazy(() => import("./pages/Gallery/Gallery.tsx"));
-import ScrollToTop from "./helpers/hooks/ScrollToTop";
-
-const App: React.FC = () => {
+export function App() {
   return (
-    <NavBarVisibilityProvider>
-      <Router>
-        <ScrollToTop />
-        <NavBar />
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <Suspense fallback={<Loader />}>
-                <Hero />
-                <CompanyInfo />
-                <AboutUs />
-                <Services />
-                <Projects />
-                <Contacts />
-                <QuoteForm />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/installation"
-            element={
-              <Suspense fallback={<Loader />}>
-                <Installation />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/production"
-            element={
-              <Suspense fallback={<Loader />}>
-                <PageWrapper>
-                  <Production />
-                </PageWrapper>
-              </Suspense>
-            }
-          />
-          <Route
-            path="/maintenance"
-            element={
-              <Suspense fallback={<Loader />}>
-                <Maintenance />
-              </Suspense>
-            }
-          />
-
-          <Route
-            path="/consoleCranes"
-            element={
-              <Suspense fallback={<Loader />}>
-                <ConsoleCranes />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/gantryCranes"
-            element={
-              <Suspense fallback={<Loader />}>
-                <GantryCranes />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/overheadCranes"
-            element={
-              <Suspense fallback={<Loader />}>
-                <OverheadCranes />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/contact"
-            element={
-              <Suspense fallback={<Loader />}>
-                <Contact />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/ourProjects"
-            element={
-              <Suspense fallback={<Loader />}>
-                <OurProjects />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/gallery"
-            element={
-              <Suspense fallback={<Loader />}>
-                <Gallery />
-              </Suspense>
-            }
-          />
-        </Routes>
-        <Footer />
-      </Router>
-    </NavBarVisibilityProvider>
+    // Suspends only while a not-yet-loaded language is fetched after a language switch.
+    <Suspense fallback={null}>
+      <Routes>
+        <Route path="/" element={<RootRedirect />} />
+        <Route path="/:lang" element={<SiteLayout />}>
+          <Route index element={<HomePage />} />
+          <Route path="products" element={<ProductsPage />} />
+          <Route path="products/:slug" element={<ProductPage />} />
+          <Route path="services" element={<ServicesPage />} />
+          <Route path="services/:slug" element={<ServicePage />} />
+          <Route path="gallery" element={<GalleryPage />} />
+          <Route path="about" element={<AboutPage />} />
+          <Route path="contact" element={<ContactPage />} />
+          <Route path="privacy" element={<PrivacyPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+        <Route path="*" element={<LanguageRedirect />} />
+      </Routes>
+    </Suspense>
   );
-};
-
-export default App;
+}

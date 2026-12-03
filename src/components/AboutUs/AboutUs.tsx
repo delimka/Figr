@@ -74,7 +74,7 @@ function AboutUs() {
                   className="play-button"
                   onClick={() =>
                     handleOpenModal(
-                      "https://www.youtube.com/watch?v=oSyC8pxJdeQ"
+                      "https://www.youtube.com"
                     )
                   }
                 >
@@ -126,7 +126,7 @@ function AboutUs() {
                 <div
                   className="play-button"
                   onClick={() =>
-                    handleOpenModal("https://www.youtube.com/embed/sifXs4XVK7g")
+                    handleOpenModal("https://www.youtube.com")
                   }
                 >
                   <FontAwesomeIcon icon={faPlay} />

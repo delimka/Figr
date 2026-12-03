@@ -39,6 +39,7 @@ const GalleryCard: React.FC<GalleryCardProps> = ({
   const [modalImageIndex, setModalImageIndex] = useState(0);
   const { setNavBarVisible } = useNavBarVisibility();
 
+
   useEffect(() => {
     if (isModalOpen) {
       document.body.style.overflow = "hidden";
@@ -120,8 +121,8 @@ const GalleryCard: React.FC<GalleryCardProps> = ({
   };
 
   const afterChange = (
-    _: number,
-    { currentSlide }: { currentSlide: number }
+  _: number,
+      { currentSlide }: { currentSlide: number }
   ) => {
     setCarouselState({ ...carouselState, currentSlide });
     setIsScrolling(false);
@@ -215,15 +216,9 @@ const GalleryCard: React.FC<GalleryCardProps> = ({
     const clickPositionX = clientX - offsetLeft;
 
     if (clickPositionX > offsetWidth * 0.5) {
-      handleArrowClick(
-        event as unknown as React.MouseEvent<HTMLButtonElement>,
-        nextImage
-      );
+      handleArrowClick(event as unknown as React.MouseEvent<HTMLButtonElement>, nextImage);
     } else {
-      handleArrowClick(
-        event as unknown as React.MouseEvent<HTMLButtonElement>,
-        prevImage
-      );
+      handleArrowClick(event as unknown as React.MouseEvent<HTMLButtonElement>, prevImage);
     }
   };
 

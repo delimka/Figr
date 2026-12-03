@@ -1,5 +1,5 @@
 import React from 'react';
-import { IconType } from 'react-icons'; // Используется для типизации иконок
+import { IconType } from 'react-icons'; 
 import styles from './BeneftisContainer.module.scss';
 
 interface BenefitsWithIconsProps {

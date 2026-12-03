@@ -14,12 +14,12 @@ import { FaIndustry, FaWrench } from "react-icons/fa";
 import BenefitsContainer from "../../components/BenefitsContainer/BenefitsContainer";
 
 const icons = [
+  FaWrench,
   PiCraneTowerFill,
-  PiCraneFill,
-  MdBuild,
   MdConstruction,
   FaIndustry,
-  FaWrench,
+  MdBuild,
+  PiCraneFill,
 ];
 
 const benefits = [

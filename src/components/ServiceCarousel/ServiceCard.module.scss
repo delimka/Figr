@@ -12,6 +12,8 @@
   box-shadow: 5px 5px 12px rgba(0, 0, 0, 0.4), -5px 5px 12px rgba(0, 0, 0, 0.4);
   cursor: pointer;
   z-index: 10;
+  -webkit-border-radius: 3px 3px 0px 0px;
+  border-radius: 3px 3px 0px 0px;
   &:before {
     content: "";
     position: absolute;
@@ -39,7 +41,7 @@
   font-size: 22px;
   text-wrap: nowrap;
 }
-z .intro {
+.intro {
   color: gray;
 }
 

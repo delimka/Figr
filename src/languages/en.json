@@ -1,146 +1,409 @@
 {
-  "navBar": {
+  "nav": {
     "home": "Home",
-    "services": "Services",
-    "production": "Production",
-    "installation": "Installation",
-    "maintenance": "Maintenance",
-    "metalWork": "Metal Work",
     "products": "Products",
-    "consoleCranes": "Console Cranes",
-    "gantryCranes": "Gantry Cranes",
-    "overheadCranes": "Overhead Cranes",
-    "mechanicalEngineering": "Mechanical Engineering",
+    "services": "Services",
     "projects": "Projects",
     "gallery": "Gallery",
-    "ourProjects":"Our Projects",
-    "contacts": "Contacts"
+    "about": "About FIGR",
+    "contact": "Contact",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "language": "Language",
+    "skip": "Skip to content"
   },
-  "hero": {
-    "description": "From precise assembly to seamless installation, meticulous maintenance to thorough repairs, we 've got your crane needs covered. Our expertise extends to specialized surface coatings for added durability.",
-    "learnMore": "Learn more"
+  "common": {
+    "quote": "Discuss your project",
+    "explore": "Explore products",
+    "details": "View details",
+    "allProducts": "All products",
+    "allServices": "All services",
+    "allProjects": "View our projects",
+    "learn": "Get to know FIGR",
+    "back": "Back to home",
+    "close": "Close",
+    "previous": "Previous image",
+    "next": "Next image",
+    "zoom": "Enlarge image",
+    "related": "Other solutions",
+    "specs": "Technical overview",
+    "variants": "A solution for your workspace",
+    "included": "What we do",
+    "process": "From your idea to a working solution",
+    "request": "Tell us what you need",
+    "custom": "Made to your requirements",
+    "since": "Engineering since 2006",
+    "location": "Laagri, Estonia",
+    "rights": "All rights reserved.",
+    "privacy": "Privacy",
+    "registration": "Registry code",
+    "vat": "VAT number",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Visit us",
+    "hours": "Mon?Fri, 08:00?17:00",
+    "hoursLabel": "Working hours",
+    "directions": "Get directions",
+    "optional": "optional",
+    "loading": "Loading?"
   },
-  "companyInfo": {
-    "completedProjects": "Completed projects",
-    "yearsInBusiness": "Years in Business",
-    "activities": [
+  "home": {
+    "eyebrow": "LIFTING EQUIPMENT & METALWORK",
+    "title": "Built to lift.",
+    "accent": "Engineered to last.",
+    "description": "Custom lifting equipment and steel structures. From the first drawing to manufacturing, installation and testing ? one experienced partner.",
+    "imageAlt": "Installed overhead cranes in a production hall",
+    "imageCaption": "Real projects. Practical engineering.",
+    "strip": [
+      "Estonian manufacturing",
+      "Made to measure",
+      "Installation & testing"
+    ],
+    "productLabel": "THE RIGHT EQUIPMENT",
+    "productTitle": "Big challenges.\nPrecise solutions.",
+    "productDescription": "From a single workstation to an entire production hall. Find a lifting solution that fits the way you work.",
+    "aboutLabel": "FIGHT AGAINST GRAVITY",
+    "aboutTitle": "Your challenge.\nOur engineering.",
+    "aboutDescription": "FIGR is an Estonian manufacturing company based in Laagri. Since 2006, we have built lifting equipment and metal structures for workshops and industrial businesses in Estonia and Finland.",
+    "facts": [
       {
-        "title": "Construction and Installation",
-        "description": "Expert construction and installation of robust cranes for demanding environments.",
-        "icon": "icon1"
+        "value": "2006",
+        "label": "Founded in Estonia"
       },
       {
-        "title": "Crane Maintenance and Repair",
-        "description": "Comprehensive services for crane upkeep, ensuring reliability and longevity.",
-        "icon": "icon2"
+        "value": "EE + FI",
+        "label": "Our main markets"
       },
       {
-        "title": "Surface Coating and Refurbishment",
-        "description": "High-quality surface coating and refurbishment for crane preservation.",
-        "icon": "icon3"
+        "value": "Laagri",
+        "label": "Our manufacturing base"
       }
     ],
-    "mainHeading": "Crafting Metal Solutions for Enduring Infrastructures"
+    "servicesLabel": "ONE PARTNER, THE WHOLE PROCESS",
+    "servicesTitle": "More than manufacturing.",
+    "servicesDescription": "The details make the difference. We bring fabrication, on-site installation and equipment testing together.",
+    "projectsLabel": "OUR WORK IN PRACTICE",
+    "projectsTitle": "Built. Installed.\nPut to work.",
+    "projectsDescription": "A selection of real work from the FIGR workshop and our customers? sites."
   },
-  "aboutUs": {
-    "aboutHeading": "ABOUT US",
-    "subHeading": "With our knowledge we guarantee success",
-    "description": "Bringing over 17 years of expertise to the crane and metal construction industries, our company specializes in crafting, installing, and maintaining robust cranes, as well as other metal structures. With a track record of over 1200 completed projects, we are dedicated to providing top-quality solutions. Our comprehensive services include construction, installation, maintenance, repair, and surface coating, ensuring the longevity and reliability of your equipment. Trust us to deliver excellence in every aspect of crane care."
+  "products": {
+    "label": "PRODUCTS",
+    "title": "Lifting solutions.\nBuilt around you.",
+    "description": "Equipment tailored to your load, workspace and daily operation. We help define the right configuration before manufacturing.",
+    "note": "The final capacity, dimensions and equipment are agreed for your project. Send us your drawings or tell us about the load and workspace.",
+    "items": {
+      "jib": {
+        "title": "Jib cranes",
+        "short": "Precise lifting. Right where you need it.",
+        "description": "Wall-mounted, freestanding and articulated jib cranes for individual workstations, workshops and production areas.",
+        "body": "Bring lifting capacity directly to the workstation. We adapt the crane to your building, available space and handling task, with the mounting arrangement and drive selected for your operation.",
+        "specs": [
+          [
+            "Lifting capacity",
+            "125?5,000 kg"
+          ],
+          [
+            "Standard jib length",
+            "2?6 m"
+          ],
+          [
+            "Rotation drive",
+            "Manual or electric"
+          ],
+          [
+            "Mounting",
+            "Wall-mounted or freestanding"
+          ]
+        ],
+        "variants": [
+          "Wall-mounted cranes for use with a suitable load-bearing structure.",
+          "Freestanding column cranes positioned to suit the workstation.",
+          "Articulated jib solutions for handling around obstacles."
+        ]
+      },
+      "gantry": {
+        "title": "Gantry cranes",
+        "short": "A strong frame. A flexible workspace.",
+        "description": "Mobile and stationary gantry systems for production halls, workshops and warehouses.",
+        "body": "A gantry crane supports the lifting mechanism on its own frame. We manufacture mobile and stationary solutions, and carry out installation together with crane runway construction and radio control where required.",
+        "specs": [
+          [
+            "Configuration",
+            "Mobile or stationary"
+          ],
+          [
+            "Structure",
+            "Industrial steel frame"
+          ],
+          [
+            "Mobile systems",
+            "Lockable polyurethane wheels"
+          ],
+          [
+            "Dimensions & capacity",
+            "According to the project"
+          ]
+        ],
+        "variants": [
+          "Mobile systems that can be positioned within the workspace.",
+          "Stationary frames for a defined lifting and handling area.",
+          "Runways, supporting structures and control options agreed for the site."
+        ]
+      },
+      "beams": {
+        "title": "Lifting beams & spreaders",
+        "short": "The right balance for every load.",
+        "description": "Custom lifting beams, H-frames, BIG-BAG lifting frames and adjustable spreader systems.",
+        "body": "The shape and centre of gravity of a load determine how it should be lifted. We manufacture lifting beams and spreaders around the handling task, with the lifting points and dimensions defined for the load.",
+        "specs": [
+          [
+            "Types",
+            "Linear, H-frame, BIG-BAG"
+          ],
+          [
+            "Configuration",
+            "Fixed or adjustable"
+          ],
+          [
+            "Applications",
+            "Industry, construction & ports"
+          ],
+          [
+            "Dimensions & capacity",
+            "According to the load"
+          ]
+        ],
+        "variants": [
+          "Linear beams for distributing the load between lifting points.",
+          "H-shaped and BIG-BAG frames for specific handling tasks.",
+          "Adjustable systems for changing load dimensions."
+        ]
+      },
+      "overhead": {
+        "title": "Overhead crane systems",
+        "short": "Make the most of your production space.",
+        "description": "Crane systems, runways and load-bearing structures for industrial lifting and handling.",
+        "body": "An overhead system moves loads through the working area while keeping the floor available for production. We discuss the building, required lifting area and operating conditions to define the system and its supporting structures.",
+        "specs": [
+          [
+            "Application",
+            "Production & warehousing"
+          ],
+          [
+            "Scope",
+            "Crane, runway & supporting structures"
+          ],
+          [
+            "Installation",
+            "At the customer?s site"
+          ],
+          [
+            "Configuration",
+            "Defined for the building and task"
+          ]
+        ],
+        "variants": [
+          "Runways and supporting steel structures adapted to the building.",
+          "Assembly and alignment of the crane system on site.",
+          "Equipment inspection and load testing as part of the agreed scope."
+        ]
+      }
+    }
   },
   "services": {
-    "maintenance": {
-      "heading": "Maintenance",
-      "description": "With a focus on quality, we provide expert repairs and professional surface coating for cranes, enhancing their durability and extending their lifespan."
-    },
-    "production": {
-      "heading": "Production",
-      "description": "From comprehensive maintenance to meticulous assembly, our services cover every aspect of crane production, guaranteeing top-notch performance and safety."
-    },
-    "installation": {
-      "heading": "Installation",
-      "description": "Our expert team specializes in precise crane installation, ensuring seamless integration and optimal functionality for your operations."
-    },
-    "buttonAriaLabel": "Button for next an additional information"
-  },
-  "project": {
-    "headingTop": "Our Works",
-    "subHeading": "Our special Projects",
-    "heading": "Project",
-    "description": "Project Description",
-    "buttonText": "Check more"
-  },
-  "contacts":{
-    "phone": "Phone",
-    "email": "E-Mail",
-    "address": "Address"
-  },
-
-  "quoteForm": {
-    "heading": {
-      "appointment": "Appointment",
-      "requestQuote": "Request a Quote"
-    },
-    "formFields": {
-      "fullName": "Full Name",
-      "fullNameWarning": "Please enter your full name.",
-      "phone": "Phone",
-      "phoneWarning": "Please enter your phone number.",
-      "email": "Email address",
-      "emailWarning": "Please enter valid e-mail.",
-      "selectService": "Select Service",
-      "serviceOptions": {
-        "choose": "Choose...",
-        "service1": "Service 1",
-        "service2": "Service 2",
-        "service3": "Service 3",
-        "warning": "Please select a service"
+    "label": "SERVICES",
+    "title": "From the drawing.\nTo the factory floor.",
+    "description": "Industrial services and metalwork, with a clear focus on the lifting task, precise assembly and safe operation.",
+    "items": {
+      "production": {
+        "title": "Manufacturing & metalwork",
+        "short": "Precision starts in the workshop.",
+        "description": "Welding, fitting and fabrication of custom steel structures and lifting equipment.",
+        "body": "We manufacture individual products and complex metal structures to drawings and technical requirements. Welding and fitting are carried out with attention to the dimensions, tolerances and subsequent assembly.",
+        "bullets": [
+          "Welding and metal fabrication to technical drawings.",
+          "Fitting and assembly of steel structures and components.",
+          "Custom lifting equipment and one-off metalwork.",
+          "Welding work according to ISO 1090 and ISO 3834 requirements."
+        ]
       },
-      "message": "Message",
-      "submitBtn": "Submit",
-      "messageWarning": "Please enter a message"
+      "installation": {
+        "title": "Installation & assembly",
+        "short": "Every component in its place.",
+        "description": "On-site installation of cranes, crane runways and supporting steel structures.",
+        "body": "A lifting system depends on accurate installation. We assemble cranes and runways at the customer?s site, align the structures and coordinate the work around the site?s technical and safety requirements.",
+        "bullets": [
+          "Installation of cranes and lifting equipment.",
+          "Assembly of runways and load-bearing structures.",
+          "Alignment and fitting at the customer?s site.",
+          "Coordination of installation and handover requirements."
+        ]
+      },
+      "maintenance": {
+        "title": "Inspection & testing",
+        "short": "Confidence in every lift.",
+        "description": "Technical inspections, load tests and documentation for cranes and lifting accessories.",
+        "body": "Equipment condition and load testing are part of responsible operation. We carry out technical inspections and load tests for cranes and lifting accessories and prepare documentation for the completed work.",
+        "bullets": [
+          "Periodic technical inspection of lifting equipment.",
+          "Load testing of cranes and lifting accessories.",
+          "Inspection records and technical documentation.",
+          "Review of equipment condition and further work required."
+        ]
+      }
     },
-    "sideInfo": [
+    "steps": [
       {
-        "title": "Construction and Installation",
-        "description": "Expert construction and installation of robust cranes for demanding environments.",
-        "icon": "icon4"
+        "title": "Understand the task",
+        "description": "Send your drawings, load data and workspace dimensions. We discuss the operating conditions."
       },
       {
-        "title": "Crane Maintenance and Repair",
-        "description": "Comprehensive services for crane upkeep, ensuring reliability and longevity.",
-        "icon": "icon5"
+        "title": "Define the solution",
+        "description": "We agree on the configuration, technical scope, manufacturing and installation requirements."
       },
       {
-        "title": "Surface Coating and Refurbishment",
-        "description": "High-quality surface coating and refurbishment for crane preservation.",
-        "icon": "icon6"
+        "title": "Build & commission",
+        "description": "Manufacturing, installation and testing follow the scope agreed for your project."
       }
     ]
   },
+  "about": {
+    "label": "ABOUT FIGR",
+    "title": "Engineering experience.\nA hands-on approach.",
+    "description": "An Estonian manufacturing company with a practical answer to gravity, since 2006.",
+    "heading": "Good engineering begins with understanding your work.",
+    "paragraphs": [
+      "FIGR O? manufactures industrial lifting equipment and custom metal structures. Our production base in Laagri, on the edge of Tallinn, connects us to customers across Estonia and Finland.",
+      "Our team brings together manufacturing, welding, fitting and on-site assembly. We work with workshops and large industrial businesses, adapting each solution to the load, building and production process.",
+      "Fight Against Gravity is our engineering principle: when a standard catalogue product does not fit, we work out a solution around the actual task."
+    ],
+    "values": [
+      {
+        "title": "Built for your task",
+        "description": "Individual products and custom structures made to your drawings and workspace."
+      },
+      {
+        "title": "One coordinated process",
+        "description": "Manufacturing, transport, installation and testing within the agreed project scope."
+      },
+      {
+        "title": "Experienced specialists",
+        "description": "Certified welders and specialists qualified for installation and lifting work."
+      }
+    ]
+  },
+  "projects": {
+    "label": "PROJECTS & GALLERY",
+    "title": "Our work speaks\nfor itself.",
+    "description": "Real photographs from our workshop, deliveries and installation sites. Explore lifting systems and metal structures made by FIGR.",
+    "galleryTitle": "A closer look\nat the details.",
+    "galleryDescription": "Browse real photographs of FIGR equipment, fabrication and assembly.",
+    "filters": {
+      "all": "All work",
+      "cranes": "Crane systems",
+      "metalwork": "Metalwork",
+      "installation": "Installation & delivery"
+    },
+    "count": "{{count}} photographs",
+    "empty": "No photographs in this category.",
+    "photoLabel": "Project photo",
+    "captions": {
+      "1": "Supporting steel structures in a production hall",
+      "2": "Crane components packaged for delivery",
+      "3": "Crane parts prepared for transport",
+      "4": "Crane components prepared for transport",
+      "5": "Handling crane components at the workshop",
+      "6": "Preparation and delivery of a crane system",
+      "7": "Fabricated crane structures in the workshop",
+      "8": "Overhead crane in a production hall",
+      "9": "Fabricated crane components",
+      "10": "Fabricated lifting accessories",
+      "11": "On-site installation of overhead crane systems",
+      "12": "Installed overhead cranes in a production hall",
+      "13": "Custom lifting equipment",
+      "14": "On-site crane system installation",
+      "15": "Loading a crane structure for delivery"
+    }
+  },
+  "cta": {
+    "label": "LET?S WORK IT OUT",
+    "title": "A demanding lifting task?\nLet?s find your solution.",
+    "description": "Tell us what you lift, where you work and what needs to change. We?ll discuss the right next step."
+  },
+  "contact": {
+    "label": "CONTACT",
+    "title": "Your next project\nstarts here.",
+    "description": "Talk directly to the team that will help define and build your lifting solution.",
+    "person": "Pavel Pissarenko",
+    "personRole": "Project enquiries",
+    "formTitle": "Tell us about your project",
+    "formDescription": "Include the load, lifting height and available space, or describe the metalwork you need.",
+    "name": "Your name",
+    "company": "Company",
+    "email": "Email",
+    "phone": "Phone",
+    "service": "What do you need?",
+    "choose": "Select a solution",
+    "other": "Other / help choosing",
+    "message": "Project details",
+    "consent": "I have read the privacy information and agree to the use of these details to respond to my enquiry.",
+    "submit": "Prepare email enquiry",
+    "send": "Send enquiry",
+    "sending": "Sending?",
+    "emailNote": "This form prepares an email to FIGR. You review and send it in your email app. You can attach drawings there.",
+    "ready": "Your enquiry is ready. Open your email app to review and send it, or copy the text below.",
+    "openEmail": "Open email app",
+    "copy": "Copy enquiry",
+    "copied": "Enquiry copied",
+    "copyFailed": "Select and copy the enquiry text below.",
+    "sent": "Your enquiry has been sent. Thank you for contacting FIGR.",
+    "error": "Your enquiry could not be sent. Please try again or email us directly.",
+    "required": "Please complete this field.",
+    "invalidEmail": "Enter a valid email address.",
+    "shortMessage": "Please describe your project in at least 20 characters.",
+    "consentRequired": "Please agree to the use of your details to respond to the enquiry.",
+    "subject": "Project enquiry",
+    "privacyLink": "Read privacy information",
+    "direct": "Prefer to talk?",
+    "directDescription": "Call us during working hours or write directly to our email.",
+    "formUnavailable": "The enquiry service is unavailable. You can prepare an email instead.",
+    "retryEmail": "Prepare an email instead"
+  },
+  "privacy": {
+    "label": "PRIVACY",
+    "title": "Your enquiry.\nYour information.",
+    "description": "How information submitted through this website is used.",
+    "sections": [
+      {
+        "title": "Who receives your enquiry",
+        "text": "FIGR O?, registry code 11310198, receives project enquiries at pavel.pissarenko@figr.ee. Contact us at that address for questions about your information."
+      },
+      {
+        "title": "Information you choose to share",
+        "text": "An enquiry may include your name, company, email, phone and project description. We use these details to respond and discuss the requested work. Avoid including sensitive personal information."
+      },
+      {
+        "title": "How the enquiry is sent",
+        "text": "By default, the form prepares a message in your own email app. It is sent only when you choose to send it there. If direct submission is enabled, the form sends the same enquiry to the configured enquiry service and confirms a successful response."
+      },
+      {
+        "title": "Local preferences and external links",
+        "text": "The website saves only your language preference in browser storage. The website itself does not include advertising or analytics trackers. Map and email links open external applications, whose own privacy terms apply."
+      },
+      {
+        "title": "Questions about your data",
+        "text": "To request access, correction or deletion of information you have sent to FIGR, email pavel.pissarenko@figr.ee. Information may need to be retained where required for ongoing work or applicable obligations."
+      }
+    ]
+  },
+  "notFound": {
+    "title": "This page is out of reach.",
+    "description": "The address may have changed. Explore our lifting solutions or return to the homepage."
+  },
   "footer": {
-    "socialNetworksText": "Get connected with us on social networks:",
-    "aboutFigr": {
-      "heading": "FIGR",
-      "description": "For the creation of high-quality metal structures, combining reliability and professionalism with modern technology, turn to us."
-    },
-    "products": {
-      "heading": "Products",
-      "items": [
-        {
-          "label": "Console Cranes"
-        },
-        {
-          "label": "Overhead Cranes"
-        },
-        {
-          "label": "Gantry / Semi-Gantry Cranes"
-        },
-        {
-          "label": "Mechanical Engineering"
-        }
-      ]
-    },
-
-    "contact": "Contact"
+    "description": "Lifting equipment and custom metal structures. Designed around your work.",
+    "navigation": "Explore",
+    "contact": "Let?s talk",
+    "tagline": "FIGHT AGAINST GRAVITY"
   }
 }

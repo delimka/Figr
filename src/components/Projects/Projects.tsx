@@ -11,7 +11,6 @@ import image4 from "./../../assets/projects/project4.webp";
 import image5 from "./../../assets/projects/project5.webp";
 import { useNavigate } from "react-router-dom";
 
-
 function Projects() {
   const [showModal, setShowModal] = useState(false);
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
@@ -54,9 +53,13 @@ function Projects() {
             <div className="overlay">
               <h3>{t("project.heading")}</h3>
               <p>{t("project.description")}</p>
-              <OrangeBtn onClick={() => {
-              navigate("/ourProjects")
-              }}>{t("project.buttonText")}&nbsp;&nbsp;→</OrangeBtn>
+              <OrangeBtn
+                onClick={() => {
+                  navigate("/ourProjects");
+                }}
+              >
+                {t("project.buttonText")}&nbsp;&nbsp;→
+              </OrangeBtn>
             </div>
             <img src={image2} alt="Project 2" loading="lazy" />
           </div>
