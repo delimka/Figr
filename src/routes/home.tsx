@@ -59,8 +59,11 @@ function Hero() {
   const arcAnchor = useRef<HTMLDivElement>(null);
   useHeroIntro(sectionRef);
   return (
-    <section ref={sectionRef} className="relative isolate overflow-hidden bg-steel-950 text-white">
-      <div className="relative isolate">
+    <section
+      ref={sectionRef}
+      className="relative isolate overflow-hidden bg-steel-950 text-white lg:flex lg:min-h-[min(calc(100svh-7rem-1px),60rem)] lg:flex-col"
+    >
+      <div className="relative isolate lg:flex lg:flex-1 lg:flex-col">
         <WeldingScene anchor={arcAnchor} />
         {/* Desktops: keeps the copy on the left readable when sparks fly behind it. */}
         <div
@@ -68,8 +71,8 @@ function Hero() {
           aria-hidden="true"
         />
 
-        <div className="container-site grid [--scene-h:clamp(5rem,calc(40svh-6rem),20rem)] lg:min-h-[min(46rem,calc(100svh-7rem))] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10">
-          <div className="flex flex-col pt-(--scene-h) pb-10 sm:pb-14 lg:justify-center lg:py-24">
+        <div className="container-site grid [--scene-h:clamp(5rem,calc(40svh-6rem),20rem)] lg:flex-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10">
+          <div className="flex flex-col pt-(--scene-h) pb-10 sm:pb-14 lg:justify-center lg:py-12">
             <div className="relative">
               {/* Phones and tablets: the copy sits over the scene on a backdrop that fades out upwards. */}
               <div
@@ -107,7 +110,7 @@ function Hero() {
       </div>
 
       <div className="relative border-t border-white/10 bg-steel-950">
-        <ul className="intro-rise container-site grid grid-cols-1 [--intro-delay:1.2s] sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="intro-rise container-site grid grid-cols-1 [--intro-delay:1.2s] sm:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,auto))]">
           {hero.badges.map((badge, index) => (
             <li
               key={badge}

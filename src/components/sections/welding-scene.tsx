@@ -48,7 +48,8 @@ export function WeldingScene({ anchor, className }: { anchor: RefObject<HTMLElem
           height,
           arcX,
           arcY,
-          edgeY: compact ? height : arcY + 175 * scale,
+          // The plate runs to the bottom edge of the hero.
+          edgeY: height,
           top: -canvas.offsetTop,
           torchAngle: compact ? -0.62 : -1.0,
           scale,
