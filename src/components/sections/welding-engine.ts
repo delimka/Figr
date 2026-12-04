@@ -54,6 +54,7 @@ type Spark = {
   vy: number;
   vh: number;
   age: number;
+  bounced: number; // age at the last bounce; the trail starts there
   life: number;
   width: number;
   splitAt: number;
@@ -281,6 +282,7 @@ export function createWeldingScene(canvas: HTMLCanvasElement) {
         vy: v * flat * Math.sin(theta) * 0.42,
         vh: v * Math.sin(elevation),
         age: 0,
+        bounced: 0,
         life: fast ? rand(0.6, 1.5) : rand(0.22, 0.6),
         width: (fast ? 1.8 : 1.2) * k * rand(0.75, 1.25),
         splitAt: Math.random() < 0.16 ? rand(0.4, 0.75) : 2,
@@ -303,6 +305,7 @@ export function createWeldingScene(canvas: HTMLCanvasElement) {
         vy: parent.vy * 0.3 + v * Math.cos(elevation) * Math.sin(theta) * 0.42,
         vh: parent.vh * 0.3 + v * Math.sin(elevation),
         age: 0,
+        bounced: 0,
         life: rand(0.1, 0.26),
         width: 0.8 * k,
         splitAt: 2,
@@ -376,6 +379,7 @@ export function createWeldingScene(canvas: HTMLCanvasElement) {
         s.h = 0;
         if (s.vh < -70 * k) {
           s.vh *= -0.34;
+          s.bounced = s.age;
           s.vx *= 0.7;
           s.vy *= 0.7;
         } else {
@@ -819,10 +823,13 @@ export function createWeldingScene(canvas: HTMLCanvasElement) {
     ctx.lineJoin = 'round';
     const tail = 0.05;
     const gravity = 1150 * k;
-    // Position a moment ago, including gravity, so fast sparks draw as curved trails.
+    const maxTrail = 26 * k;
+    // Position a moment ago, including gravity, so fast sparks draw as curved trails. Only sparks
+    // above the plate are kept off it; ones that fell past its edge are already below it (h < 0), and
+    // clamping them would stretch a line from the plate edge down to the spark.
     const past = (s: Spark, t: number) => {
       const h = s.h - s.vh * t - 0.5 * gravity * t * t;
-      return [s.x - s.vx * t, s.y - s.vy * t - Math.max(0, h)] as const;
+      return [s.x - s.vx * t, s.y - s.vy * t - (s.h >= 0 ? Math.max(0, h) : h)] as const;
     };
     buckets.forEach((bucket, index) => {
       if (!bucket.length) return;
@@ -833,7 +840,10 @@ export function createWeldingScene(canvas: HTMLCanvasElement) {
       for (const s of bucket) {
         const x = s.x;
         const y = s.y - s.h;
-        const t = Math.min(tail, s.age);
+        // No trail from before the last bounce, and never longer than maxTrail (fast falling sparks).
+        let t = Math.min(tail, s.age - s.bounced);
+        const speed = Math.hypot(s.vx, s.vy, s.vh);
+        if (speed * t > maxTrail) t = maxTrail / speed;
         const [mx, my] = past(s, t / 2);
         const [tx, ty] = past(s, t);
         if (Math.abs(tx - x) + Math.abs(ty - y) < 1) {

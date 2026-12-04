@@ -278,11 +278,11 @@
 }
 
 @utility intro-rise {
-  animation: intro-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--intro-delay, 0.5s) both;
+  animation: intro-rise 1.5s cubic-bezier(0.16, 1, 0.3, 1) var(--intro-delay, 0.5s) both;
 }
 
 @utility intro-forge {
-  animation: intro-forge 1.3s cubic-bezier(0.16, 1, 0.3, 1) var(--intro-delay, 0.5s) both;
+  animation: intro-forge 1.5s cubic-bezier(0.16, 1, 0.3, 1) var(--intro-delay, 0.5s) both;
 }
 
 @utility intro-fade {
