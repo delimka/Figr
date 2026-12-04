@@ -1,60 +1,72 @@
-# Figr - Metalworks and Crane Construction Website
+# FIGR
 
-This project is a front-end implementation for a website specializing in metalworks and crane construction. It was built using React, Vite, TypeScript, SCSS, and React-Bootstrap.
+Website for FIGR OÜ, an Estonian company that designs, builds and installs lifting equipment: jib cranes, gantry cranes, overhead cranes and lifting beams. They also do welding and steel fabrication, installation and crane inspections.
 
-## Overview
+Live: https://figr-delima.web.app
 
-The Figr website showcases a range of services related to metalworks and crane construction. It provides detailed information about the company's expertise, products, and contact details. Additionally, visitors to the website will have the capability to submit inquiries or requests for quotes, explore a portfolio of past projects for inspiration, and gain insights into the various services offered. The platform serves as a comprehensive resource for clients seeking top-quality metalwork solutions and expert crane construction services.
+![Home page](docs/screenshots/home.jpg)
 
-## Technologies Used
+The site is in four languages: Estonian (the default), Finnish, English and Russian. It has a page for each product and service, a photo gallery from real projects and a contact form for quote requests. The welding scene at the top of the home page is drawn on a canvas, so no video is involved.
 
-- React
-- Vite
-- TypeScript
-- SCSS
-- React-Bootstrap
-- Firebase
-- Other react libraries
+| Products | Gallery |
+| --- | --- |
+| ![Products](docs/screenshots/products.jpg) | ![Gallery](docs/screenshots/gallery.jpg) |
 
-## Getting Started
+<img src="docs/screenshots/mobile.jpg" alt="Home page on a phone" width="300">
 
-To run this project locally, follow these steps:
+## Stack
 
-1. Clone the repository: `git clone https://github.com/delimka/Figr.git`
-2. Navigate to the project directory: `cd Figr`
-3. Install dependencies: `npm install`
-4. Start the development server: `npm run dev`
+React 19, TypeScript, Vite, Tailwind CSS 4 and shadcn/ui (Radix). Routing is React Router. Every page is prerendered to static HTML at build time, so the site loads fast and search engines see the full text. Hosting is Firebase.
 
-## Usage
+## Running it locally
 
-Once the development server is running, open your web browser and go to `http://localhost:3000` to view the website,
-or check the terminal with suitable link.
+You need Node.js 22.12 or newer.
 
-## Link
-https://figr-delima.web.app/
+```bash
+git clone https://github.com/delimka/Figr.git
+cd Figr
+npm install
+npm run dev
+```
 
-## License
+Then open http://localhost:5173. If that port is busy, Vite picks the next free one and prints the address in the terminal.
 
-This project is licensed under the [MIT License](LICENSE).
+Other commands:
 
-## Design
+```bash
+npm run build      # type check, build and prerender everything into dist/
+npm run preview    # serve the built site locally
+npm test           # content checks: translations, photo captions, contacts
+npm run lint
+```
 
-https://www.figma.com/design/GUC50Deet3fjv7enkajTyV/Construction-Website-(Copy-of-Dustro)-(Community)?t=Z7axI8gHJHaliYyg-0
+## Settings
 
+Copy `.env.example` to `.env` if you need either of these. Both are optional.
 
-## Acknowledgements
+- `VITE_SITE_URL`: the production address, used for canonical and language links. Leave it out locally.
+- `VITE_INQUIRY_ENDPOINT`: where the contact form sends requests. Without it the form opens the visitor's mail app with the message filled in.
 
-- [React](https://reactjs.org/)
-- [Vite](https://vitejs.dev/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [SCSS](https://sass-lang.com/)
-- [React-Bootstrap](https://react-bootstrap.github.io/)
+## Where things are
+
+- `src/routes`: one file per page
+- `src/components/sections`: page blocks, the gallery, the lightbox and the welding scene (`welding-engine.ts`)
+- `src/components/layout`: header, footer, language switcher
+- `src/locales`: all texts, one file per language
+- `src/lib`: products, services, photos, routes and company contacts
+- `scripts/prerender.mjs`: turns the built app into static pages, plus `sitemap.xml` and `robots.txt`
+
+To change a text, edit it in all four files in `src/locales`. `npm test` will tell you if a language is missing something.
+
+## Deploying
+
+```bash
+npm run build
+firebase deploy --only hosting
+```
+
+You need the Firebase CLI and access to the `figr-delima` project. Redirects from the old site's addresses and the security headers are set in `firebase.json`.
 
 ## Contact
 
-For any inquiries or feedback, please contact us at [delimka](mailto:delima021@gmail.com).
-
-
------------------------------------------------------
-
-
+delimka, [delima021@gmail.com](mailto:delima021@gmail.com)
