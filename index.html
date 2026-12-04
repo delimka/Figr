@@ -10,6 +10,14 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <!--app-head-->
+    <script>
+      // On the home page a reload starts at the top, so the hero intro is in view instead of the
+      // browser restoring the previous scroll position.
+      if (/^\/[a-z]{2}\/?$/.test(location.pathname) && !location.hash && 'scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+        window.scrollTo(0, 0);
+      }
+    </script>
   </head>
   <body>
     <div id="root"><!--app-html--></div>
