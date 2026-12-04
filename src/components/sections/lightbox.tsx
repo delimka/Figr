@@ -91,7 +91,7 @@ export default function Lightbox({
           className="flex min-h-0 flex-1 flex-col"
           aria-label={m.gallery.viewer}
         >
-          <CarouselContent className="h-full" onClick={closeOnBackdrop}>
+          <CarouselContent className="ml-0 h-full" onClick={closeOnBackdrop}>
             {items.map((item) => {
               const photo = getPhoto(item.id);
               return (
