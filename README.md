@@ -67,6 +67,3 @@ firebase deploy --only hosting
 
 You need the Firebase CLI and access to the `figr-delima` project. Redirects from the old site's addresses and the security headers are set in `firebase.json`.
 
-## Contact
-
-delimka, [delima021@gmail.com](mailto:delima021@gmail.com)
